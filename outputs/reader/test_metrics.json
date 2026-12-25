@@ -4,54 +4,64 @@
   "whole number right": 12,
   "country right": 16,
   "plates with a region": 15,
-  "region right": 9,
-  "shown on screen": 13,
-  "shown and right": 12,
+  "region right": 12,
+  "shown on screen": 10,
+  "shown and right": 10,
+  "shown in part": 4,
+  "in part, all of it right": 3,
   "found": 15,
-  "found_and_right": 8
+  "found_and_right": 11
  },
  "South Korea": {
   "plates": 8,
-  "whole number right": 4,
+  "whole number right": 7,
   "country right": 8,
   "plates with a region": 5,
-  "region right": 4,
-  "shown on screen": 6,
-  "shown and right": 4,
+  "region right": 3,
+  "shown on screen": 8,
+  "shown and right": 7,
+  "shown in part": 0,
+  "in part, all of it right": 0,
   "found": 8,
-  "found_and_right": 7
+  "found_and_right": 8
  },
  "China": {
   "plates": 21,
-  "whole number right": 10,
+  "whole number right": 17,
   "country right": 21,
   "plates with a region": 21,
-  "region right": 17,
+  "region right": 19,
   "shown on screen": 18,
-  "shown and right": 9,
+  "shown and right": 16,
+  "shown in part": 3,
+  "in part, all of it right": 3,
   "found": 18,
-  "found_and_right": 12
+  "found_and_right": 15
  },
  "United States": {
   "plates": 16,
-  "whole number right": 11,
+  "whole number right": 10,
   "country right": 13,
   "plates with a region": 16,
-  "region right": 7,
-  "shown on screen": 10,
-  "shown and right": 7,
+  "region right": 8,
+  "shown on screen": 11,
+  "shown and right": 8,
+  "shown in part": 2,
+  "in part, all of it right": 0,
   "found": 13,
-  "found_and_right": 7
+  "found_and_right": 4
  },
  "All four": {
   "plates": 61,
-  "whole number right": 37,
+  "whole number right": 46,
   "country right": 58,
   "plates with a region": 57,
-  "region right": 37,
+  "region right": 42,
   "shown on screen": 47,
-  "shown and right": 32,
+  "shown and right": 41,
+  "shown in part": 9,
+  "in part, all of it right": 6,
   "found": 54,
-  "found_and_right": 34
+  "found_and_right": 38
  }
 }

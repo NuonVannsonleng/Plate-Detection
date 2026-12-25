@@ -80,7 +80,7 @@ def summary(everything):
         x = 60 + (n % 2) * 930
         y = 175 + (n // 2) * 430
         R.write(canvas, [(country.upper(), x, y, 34, R.MINT)])
-        for k, (number, card) in enumerate(sorted(cards.items(), key=lambda c: -c[1]["quality"])[:4]):
+        for k, (number, card) in enumerate(sorted(cards.items(), key=lambda c: (c[0].count("?"), -c[1]["quality"]))[:4]):
             a, b = x + (k % 2) * 450, y + 25 + (k // 2) * 185
             p = card["picture"]; s = min(330 / p.shape[1], 100 / p.shape[0]); p = cv2.resize(p, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
             canvas[b:b + p.shape[0], a:a + p.shape[1]] = p
@@ -115,7 +115,9 @@ def main():
                     cv2.rectangle(frame, (x0 - 3, y0 - 3), (x1 + 3, y1 + 3), AMBER, 2)
                     continue
                 shown, place = describe(tracks[i]["reading"])
-                quality = (one["number"] == tracks[i]["reading"]["number"]) * one["number_conf"] * (box[2] - box[0])
+                final = tracks[i]["reading"]["number"]           # the clearest frame: large, and its text agrees with the final one
+                same = sum(a == b for a, b in zip(one["number"], final)) / max(len(one["number"]), len(final))
+                quality = same ** 4 * box[4] * (box[2] - box[0]) if len(box) == 5 else 0
                 if shown not in cards or quality > cards[shown]["quality"]:
                     cards[shown] = dict(picture=close_up(clean, box), quality=quality, place=place)
                 cv2.rectangle(frame, (x0, y0), (x1, y1), R.MINT, 3)
@@ -128,7 +130,7 @@ def main():
             y, x = TOP + (HIGH - h) // 2, LEFT + (WIDE - w) // 2
             canvas[y:y + h, x:x + w] = frame
             words = [(clip["country"].upper(), LEFT, TOP + HIGH + 62, 44, R.WHITE), (clip["credit"], LEFT, TOP + HIGH + 104, 20, GREY),
-                     ("Green: plate found and read.  Yellow: plate found, but the reader is not sure of the number." + (f"  Shown at {clip['speed']} speed." if clip.get("slow", 1) > 1 else ""), LEFT, TOP + HIGH + 134, 20, GREY),
+                     ("Green: read, a ? is a character the reader is not sure of.  Yellow: found, but not readable." + (f"  Shown at {clip['speed']} speed." if clip.get("slow", 1) > 1 else ""), LEFT, TOP + HIGH + 134, 20, GREY),
                      ("PLATES READ", PANEL, TOP + 28, 28, R.MINT), (f"PLATES IN VIEW: {len(now)}", LEFT + WIDE - 330, TOP + HIGH + 62, 32, AMBER)]
             for k, (shown, card) in enumerate(list(cards.items())[-4:]):
                 b = TOP + 52 + k * 215

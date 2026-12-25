@@ -61,7 +61,7 @@ THICK = [(f, None) for f in ("ARLRDBD.TTF", "FRAMDCN.TTF", "FRADMCN.TTF", "framd
 THIN, THICK = [[(f, s) for f, s in faces if (FONTS / f).exists()] for faces in (THIN, THICK)]
 NUMBER_FACES = [*["bahnschrift.ttf"] * 9, "arialbd.ttf", "ARIALNB.TTF", "tahomabd.ttf", "consolab.ttf", "calibrib.ttf", "verdanab.ttf"]
 STYLES = ["Condensed", "Condensed", "SemiCondensed", "SemiCondensed", "Regular", "SemiLight Condensed", "SemiLight SemiCondensed", "SemiLight", "Bold SemiCondensed", "Bold Condensed", "SemiBold SemiCondensed", "SemiBold Condensed", "Bold", "SemiBold"]
-JP_FACES, KR_FACES, CN_FACES = ["YuGothB.ttc", "YuGothB.ttc", "YuGothM.ttc", "YuGothR.ttc", "msgothic.ttc", "msyhbd.ttc"], ["malgunbd.ttf", "malgunbd.ttf", "malgun.ttf", "malgunsl.ttf"], ["msyhbd.ttc", "msyhbd.ttc", "msyh.ttc", "msyh.ttc", "msyhl.ttc", "simsun.ttc"]
+JP_FACES, KR_FACES, CN_FACES = ["YuGothB.ttc", "YuGothB.ttc", "YuGothM.ttc", "YuGothR.ttc", "msgothic.ttc", "msyhbd.ttc"], ["malgunbd.ttf", "malgunbd.ttf", "malgunbd.ttf", "malgun.ttf"], ["msyhbd.ttc", "msyhbd.ttc", "msyh.ttc", "msyh.ttc", "msyhl.ttc", "simsun.ttc"]
 NAME_FACES = ["arialbd.ttf", "ARIALNB.TTF", "georgiab.ttf", "timesbd.ttf", "tahomabd.ttf", "calibrib.ttf", "bahnschrift.ttf"]
 SCRIPT_FACES = [f for f in ("BRUSHSCI.TTF", "segoescb.ttf", "segoeprb.ttf", "MISTRAL.TTF", "Inkfree.ttf") if (FONTS / f).exists()] or ["georgiaz.ttf"]
 
@@ -75,9 +75,34 @@ def _font(name, size, style=None):
     return f
 
 
+def _flat_three(wide, middle, bend, pen):
+    """The 3 of Korean and Chinese plates: a flat bar on top, a slanted stroke, then a bowl. No normal font has it."""
+    k, m = 4, np.zeros((520, 480), np.uint8)                   # drawn four times too large, then made smaller
+    x0, y0, w, h, p = 80, 80, wide * k, 90 * k - pen * k, pen * k
+    y = y0 + h * middle / 100
+    start = (x0 + w * bend / 100, y)
+    turn = np.deg2rad(np.linspace(-90, 152, 60))
+    ry = (y0 + h - y) / 2
+    bowl = [(x0 + w * .47 + w * .53 * np.cos(t), y + ry + ry * np.sin(t)) for t in turn]
+    path = np.int32([(x0, y0), (x0 + w, y0), start, *bowl])
+    cv2.polylines(m, [path], False, 255, p, cv2.LINE_AA)
+    img = Image.fromarray(m)
+    img = img.crop(img.getbbox())
+    return img.resize((max(1, img.width // k), max(1, img.height // k)), Image.LANCZOS)
+
+
+def _with_flat_three(look, r, share):
+    if r.random() < share:
+        pen = min(20, max(6, _mask("I", *look).width + r.choice([-1, 0, 0, 1])))
+        look.own = {**look.own, "3": ("flat 3", (r.randint(34, 48), r.randint(34, 46), r.randint(28, 52)), pen)}
+    return look
+
+
 @lru_cache(maxsize=8192)
 def _mask(text, face, style, thick):
     """The strokes of a text, cut to their exact size, 90 pixels tall letters."""
+    if face == "flat 3":
+        return _flat_three(*style, thick)
     font = _font(face, 90, style)
     x0, y0, x1, y1 = font.getbbox(text)
     m = Image.new("L", (max(1, x1 - x0) + 28, max(1, y1 - y0) + 28), 0)
@@ -132,7 +157,7 @@ def _look(r):
         return r.choice(NUMBER_FACES), r.choice(STYLES), r.choice([0, 0, 2, 4])
     look = Look(face())
     look.own = {c: face() for c in r.sample("0123456789ABCDEFGHJKLMNPQRSTUVWXYZ", r.randint(6, 24))} if r.random() < .5 else {}
-    look.wide, look.short = r.uniform(.8, 1.5), r.uniform(0, .17)          # Korean letters are often as narrow as a digit
+    look.wide, look.short = r.uniform(.65, 1.35), r.uniform(0, .17)          # Korean letters are often as narrow as a digit
     look.gap, look.edge, look.low = r.uniform(.08, .42), r.uniform(0, .05), r.uniform(0, .1)
     return look
 
@@ -177,7 +202,7 @@ def japan(r):
     cls += _digits(r, 2) if r.random() < .85 else r.choice(["", _digits(r, 1)])
     kana = r.choice("あいうえかきくけこを") if style == "hire" else r.choice("りれ") if style == "kei hire" else r.choice("さすせそたちつてとなにぬねのはひふほまみむめもやゆよらりるろれわ" + ("あいうえかきくけこを" if style == "kei" else ""))
     serial = str(r.randrange(1, 10000)) if r.random() < .25 else f"{r.randrange(1000, 10000)}"
-    look, local = _look(r), (r.choice(JP_FACES), None, r.choice([0, 0, 3, 3, 5]))
+    look, local = _with_flat_three(_look(r), r, 0.12), (r.choice(JP_FACES), None, r.choice([0, 0, 3, 3, 5]))
     n, dx, dy = len(kanji), r.randint(-6, 6), r.randint(-3, 3)
     wide = 36 * n if n < 3 else 112
     left = 165 - (wide + 14 + 26 * len(cls)) / 2 + dx
@@ -200,7 +225,7 @@ def korea(r):
     letter, serial = r.choice(HIRE_KR if hire else PRIVATE_KR), _digits(r, 4)
     front = _digits(r, 2) if hire or "green" in style or r.random() < .45 else str(r.randrange(100, 800))
     region = r.choice(list(KOREA)) if hire or style == "green region" else ""
-    look, local = _look(r), (r.choice(KR_FACES), None, r.choice([0, 0, 3, 5, 7]))
+    look, local = _with_flat_three(_look(r), r, 0.85), (r.choice(KR_FACES), None, r.choice([0, 3, 5, 7, 9]))
     ink, bg = (white if "green" in style else (30, 40, 90) if hire and r.random() < .4 else black), (yellow if hire else green if "green" in style else (150, 200, 228) if style == "electric" else (182, 214, 60) if r.random() < .04 else white)
     if style in ("long", "electric", "hire long"):
         img, left = _plain((520, 110), bg), 16
@@ -248,7 +273,7 @@ def china(r):
     white, black = (240, 242, 244), (24, 24, 28)
     blue = (r.randint(10, 50), r.randint(60, 100), r.randint(170, 215))
     bg, ink = {"blue": (blue, white), "yellow": ((240, 180, 30), black), "yellow two lines": ((240, 180, 30), black), "police": (white, black), "black": ((26, 26, 30), white), "green": (white, black)}[style]
-    look, local = _look(r), (r.choice(CN_FACES), None, r.choice([0, 0, 3, 3, 5]))
+    look, local = _with_flat_three(_look(r), r, 0.85), (r.choice(CN_FACES), None, r.choice([0, 0, 3, 3, 5]))
     special = set(CHINA) | set(CHINA_END)
     if style == "yellow two lines":
         img = _plain((440, 220), bg)
@@ -286,7 +311,7 @@ def usa(r):
     text = "".join(r.choice(A) if c == "A" else r.choice("0123456789") for c in r.choice(patterns))
     if r.random() < .16:                                        # personal plates
         text = "".join(r.choice(r.choice([A, A, A + "0123456789"])) for _ in range(r.choice([3, 4, 5, 6, 7, 7, 7, 8])))
-    img, look = _plain((360, 180), top, bottom), _look(r)
+    img, look = _plain((360, 180), top, bottom), _with_flat_three(_look(r), r, 0.05)
     d = ImageDraw.Draw(img)
     if r.random() < .3:                                         # a pale picture behind the number
         for _ in range(r.randint(1, 4)):

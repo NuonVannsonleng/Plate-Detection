@@ -5,6 +5,7 @@
 world/test_plates.csv has the true text of every test plate, the photo it is on, and who took the photo.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "world"))
 import read_plate as R                                             # noqa: E402
-from reader import read_plates                         # noqa: E402
+from reader import partial, read_plates                # noqa: E402
 
 PHOTOS = ROOT / "data/test_photos"
 
@@ -28,8 +29,15 @@ def compare(reader, device):
     """Read every test plate from its labelled box, so only the reading is tested."""
     t = truth()
     got = [read_plates(reader, cv2.imread(str(PHOTOS / p.photo)), [(p.x0, p.y0, p.x1, p.y1)], device)[0] for p in t.itertuples()]
-    got = pd.DataFrame(got).add_prefix("read_")
+    parts = ["" if g["number_conf"] >= .5 else partial(g) for g in got]
+    got = pd.DataFrame(got).drop(columns="each").add_prefix("read_").assign(shown_in_part=parts)
     return pd.concat([t[["photo", "country", "region", "number"]], got], axis=1)
+
+
+def fits(shown, number):
+    """True if every character that is shown is right. A question mark fits anything."""
+    shown = re.sub(r"[\s·・-]", "", shown)
+    return len(shown) == len(number) and all(a in ("?", b) for a, b in zip(shown, number))
 
 
 def summary(t):
@@ -40,7 +48,8 @@ def summary(t):
         right, shown = g["number"] == g["read_number"], (g["read_number_conf"] >= .5) & (g["read_country"] != "")
         out[name] = {"plates": len(g), "whole number right": int(right.sum()), "country right": int((g["country"] == g["read_country"]).sum()),
                      "plates with a region": len(placed), "region right": int((placed["region"] == placed["read_region"]).sum()),
-                     "shown on screen": int(shown.sum()), "shown and right": int((shown & right).sum())}
+                     "shown on screen": int(shown.sum()), "shown and right": int((shown & right).sum()),
+                     "shown in part": int((g["shown_in_part"] != "").sum()), "in part, all of it right": sum(fits(a, b) for a, b in zip(g["shown_in_part"], g["number"]) if a)}
     return pd.DataFrame(out).T
 
 
@@ -86,14 +95,14 @@ def check_video():
         for i, x in enumerate(a, 1):
             row, old = [i], row
             for j, y in enumerate(b, 1):
-                row.append(min(old[j] + 1, row[-1] + 1, old[j - 1] + (x != y)))
+                row.append(min(old[j] + 1, row[-1] + 1, old[j - 1] + (.01 if x == "?" else x != y)))
         return row[-1]
     rows = []
     for t in wanted.itertuples():
         texts = [(p[-len(t.number):], r) for p, r in log.loc[log["clip"] == t.clip, ["plain", "read"]].itertuples(index=False)]
         d, shown = min(((differences(p, t.number), r) for p, r in texts), default=(99, ""))
         near = d <= len(t.number) // 2                           # more different than that: it is another plate
-        rows.append(dict(clip=t.clip, number=t.number, visible=t.visible, shown=shown if near else "", result="right" if d == 0 else "wrong" if near else "not shown"))
+        rows.append(dict(clip=t.clip, number=t.number, visible=t.visible, shown=shown if near else "", result="right" if d == 0 else "right in part" if d < .5 else "wrong" if near else "not shown"))
     return pd.DataFrame(rows)
 
 

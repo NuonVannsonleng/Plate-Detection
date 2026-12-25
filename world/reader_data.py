@@ -20,7 +20,7 @@ from reader import CHARS, COUNTRIES, HEIGHT, REGIONS, SLOTS, WIDTH
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/reader"
-SHARES = [28, 24, 22, 20, 6]                             # Japan has the most to learn: 138 offices and 43 kana
+SHARES = [27, 31, 22, 15, 5]                             # Japan has the most to learn: 138 offices and 43 kana
 
 
 def encode(text):
@@ -96,7 +96,7 @@ def camera(plate, background, r):
     q = q @ np.float32([[np.cos(turn), np.sin(turn)], [-np.sin(turn), np.cos(turn)]])
     lo, hi = q.min(0), q.max(0)
     size = hi - lo
-    lo, hi = lo - size * [r.uniform(-.025, .13), r.uniform(-.03, .16)], hi + size * [r.uniform(-.025, .13), r.uniform(-.03, .16)]
+    lo, hi = lo - size * [r.uniform(-.02, .18), r.uniform(-.02, .22)], hi + size * [r.uniform(-.02, .18), r.uniform(-.02, .22)]
     q = ((q - lo) / (hi - lo) * [WIDTH, HEIGHT]).astype(np.float32)
     M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w, 0], [w, h], [0, h]]), q)
     img = cv2.resize(background, (WIDTH, HEIGHT)).astype(np.float32)
@@ -125,9 +125,15 @@ def degrade(img, r, rng, shape):
     seen = int(np.exp(r.uniform(np.log(26), np.log(190)))) if r.random() < .55 else r.randint(95, 215)   # how many pixels wide the plate was in the photo
     tall = min(HEIGHT * 2, max(9, round(seen / shape)))      # a wide plate has few pixels from top to bottom
     img = cv2.resize(img, (seen, tall), interpolation=cv2.INTER_AREA)
-    if r.random() < .5:
+    if r.random() < .35:                                    # a dashcam: soft lens, colours smeared by the video format, then strong sharpening
+        img = cv2.GaussianBlur(img, (0, 0), r.uniform(.5, 1.1))
+        light = img.mean(2, keepdims=True)
+        img = light + cv2.GaussianBlur(img - light, (0, 0), r.uniform(1, 3))
+        img = img + r.uniform(1, 3.5) * (img - cv2.GaussianBlur(img, (0, 0), r.uniform(1, 2.2)))
+        img = np.clip(img, 0, 255)
+    elif r.random() < .5:
         img = cv2.GaussianBlur(img, (0, 0), r.uniform(.25, .75))
-    if r.random() < .5:                                     # phones and cameras sharpen every picture
+    if r.random() < .4:                                     # phones and cameras sharpen every picture
         img = img + r.uniform(.3, 2.2) * (img - cv2.GaussianBlur(img, (0, 0), r.uniform(.7, 1.8)))
     img = np.clip(img + rng.normal(0, r.uniform(0, 7), img.shape), 0, 255).astype(np.uint8)
     if r.random() < .8:

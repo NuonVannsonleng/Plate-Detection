@@ -123,7 +123,13 @@ def decode(chars, region, country):
     limited = max((np.where(m, chars, -40.0) for m in ALLOWED[name]), key=lambda o: o.max(-1).sum())
     best = limited.argmax(-1)
     number = "".join(CHARS[i - 1] for i in best if i)
-    sure = float(np.exp(chars[np.arange(SLOTS), best]).min())
+    each = np.exp(chars[np.arange(SLOTS), best])
+    if name == "United States" and sum(c.isdigit() for c in number) >= 4 and all(c.isdigit() or c in "IO" for c in number):
+        for i, c in enumerate(number):                         # among digits only, an I is a 1 and an O is a 0
+            if c in "IO":
+                each[i] += np.exp(chars[i, CHARS.index("10"["IO".index(c)]) + 1])
+        number = number.replace("I", "1").replace("O", "0")
+    sure = float(each.min())
     place, place_sure = "", 1.0
     if name == "China":
         place = CHINA.get(number[:1], "")
@@ -132,7 +138,28 @@ def decode(chars, region, country):
         own = [0, *OF_COUNTRY[name]]
         r = own[int(region[own].argmax())]
         place, place_sure = REGIONS[r].strip(), float(np.exp(region[r]))
-    return dict(number=number, number_conf=sure, region=place, region_conf=place_sure, country=name, country_conf=float(np.exp(country[k])))
+    return dict(number=number, number_conf=sure, each=[float(v) for v in each[:len(number)]], region=place, region_conf=place_sure, country=name, country_conf=float(np.exp(country[k])))
+
+
+def vote(answers, weights):
+    """One reading from many frames of the same plate: the average of the log-probabilities.
+
+    Some frames show only a part of the plate, for example at the edge of the picture. So the average is made twice:
+    the second time without frames whose text differs from the first result in more than two places.
+    """
+    weights = np.asarray(weights, float)
+    stacks = [np.stack([a[k] for a in answers]) for k in range(3)]
+    texts = [decode(*a)["number"].ljust(SLOTS) for a in answers]
+    keep = np.ones(len(answers), bool)
+    for _ in range(3):
+        w = weights * keep
+        reading = decode(*[np.tensordot(w / w.sum(), s, 1) for s in stacks])
+        near = np.array([sum(a != b for a, b in zip(t, reading["number"].ljust(SLOTS))) <= 2 for t in texts])
+        if near.sum() < 5 or weights[near].sum() < .3 * weights.sum() or (near == keep).all():
+            break
+        keep = near
+    reading["agree"] = float(near.mean())                       # share of the frames that say nearly the same
+    return reading
 
 
 def read_plates(model, image, boxes, device="cpu"):
@@ -142,11 +169,11 @@ def read_plates(model, image, boxes, device="cpu"):
     return [decode(*p) for p in zip(*probabilities(model, [crop_plate(image, b) for b in boxes], device))]
 
 
-def pretty(reading):
-    """The number the way it is written on the plate."""
-    n, country = reading["number"], reading["country"]
+def pretty(reading, shown=None):
+    """The number the way it is written on the plate. If shown is given, its characters are used instead."""
+    n, country = shown or reading["number"], reading["country"]
     if country == "Japan":
-        i = next((i for i, c in enumerate(n) if c in KANA), len(n) - 1)
+        i = next((i for i, c in enumerate(reading["number"]) if c in KANA), len(n) - 1)
         serial = n[i + 1:]
         return f"{n[:i]} {n[i:i + 1]} {serial[:2]}-{serial[2:]}" if len(serial) == 4 else f"{n[:i]} {n[i:i + 1]} {serial}"
     if country == "South Korea":
@@ -154,8 +181,29 @@ def pretty(reading):
     return f"{n[:2]}\u00b7{n[2:]}" if country == "China" else n
 
 
+def partial(reading, least=.6):
+    """The number with ? for every character the reader is not sure of, or "" if too little is left.
+
+    On Japanese plates only the large digits are easy to see, so all of those must be sure. On other plates at most two characters may be missing.
+    In a video, at least half of the frames must nearly agree.
+    """
+    number, each = reading["number"], reading["each"]
+    known = "".join(c if p >= least else "?" for c, p in zip(number, each))
+    if reading["country"] == "Japan":
+        start = max((i + 1 for i, c in enumerate(number) if not c.isdigit()), default=len(number))      # after the kana
+        enough = len(number) - start >= 3 and "?" not in known[start:]
+    else:
+        enough = reading["country"] != "" and len(number) >= 6 and known.count("?") <= 2 and not (reading["country"] == "China" and known[:2] == "??")
+    if not enough or reading["country_conf"] < .5 or reading.get("agree", 1) < .5:
+        return ""
+    return pretty(reading, known)
+
+
 def describe(reading, min_number=.5, min_region=.5):
-    """Two short lines for the screen. Anything the reader is unsure about is left out."""
-    number = pretty(reading) if reading["number"] and reading["number_conf"] >= min_number else "not readable"
+    """Two short lines for the screen. A character the reader is unsure about is shown as a question mark."""
+    if reading["number"] and reading["number_conf"] >= min_number:
+        number = pretty(reading)
+    else:
+        number = partial(reading) or "not readable"
     place = reading["region"] if reading["region_conf"] >= min_region else ""
     return number, ", ".join(v for v in (place, reading["country"] or "country unknown") if v)

@@ -26,13 +26,15 @@ for name, part in model.named_children():
     print(f"  {name:10} {sum(p.numel() for p in part.parameters()):>10,}  {type(part).__name__}")
 
 # %% [markdown]
-# We trained in five stages, because our first drawings were not good enough. After each stage we tried the reader on the real plates and looked at its mistakes:
+# We trained in seven stages, because our first drawings were not good enough. After each stage we tried the reader on the real plates and looked at its mistakes:
 #
 # 1. **First drawings.** The letters were too thick and too close together.
 # 2. **Thinner letters with more space.** Better, but only a few fonts, so a clear 3 was still read as 5.
 # 3. **About 40 letter styles with rounded strokes,** like letters that are stamped in metal. We also added the rule that Chinese plates do not use I and O.
 # 4. **Sharper pictures.** Our practice pictures were softer than real photos. We added metal edges, plate frames and camera sharpening. In the video clips the Korean letter was never read, because we drew it too wide, so we also made it narrower.
 # 5. **A mistake in our code.** A wide plate has few pixels from top to bottom, but our practice pictures gave every plate the same height. Large, clear views of Korean plates were therefore read worse than small ones. We corrected the shape, and also how large cut-outs are shrunk.
+# 6. **Dashcam pictures.** Clear plates in the Korean clips were still not read. We made the practice pictures softer, over-sharpened and with smeared colours, and the Korean letters bolder.
+# 7. **The right 3.** On Korean and Chinese plates the 3 has a flat top. None of our fonts has that shape, so the reader took a real 3 for a 5. We drew the correct 3 ourselves, and most of these mistakes disappeared.
 
 # %%
 if RETRAIN or not (OUT / "plate_reader.pt").is_file():
@@ -41,7 +43,7 @@ if RETRAIN or not (OUT / "plate_reader.pt").is_file():
     !{sys.executable} world/train_reader.py 24
 display(pd.Series(json.loads((OUT / "training_settings.json").read_text())).to_frame("reader"))
 log = pd.read_csv(OUT / "training_log.csv")
-STAGES = [(1, "first drawings"), (15, "thinner letters"), (30, "40 letter styles"), (46, "sharper"), (60, "right shape")] if len(log) > 30 else []
+STAGES = [(1, "first drawings"), (15, "thinner letters"), (30, "40 letter styles"), (46, "sharper"), (60, "right shape"), (71, "dashcam"), (87, "flat 3")] if len(log) > 30 else []
 fig, ax = plt.subplots(figsize=(8, 4))
 for column, label, colour in (("drawn_country", "country", "#3a8f5c"), ("drawn_region", "region", "#7aa6d8"), ("drawn_whole_number", "whole number", "#c8452f")):
     ax.plot(log["epoch"], log[column], color=colour, label=label)

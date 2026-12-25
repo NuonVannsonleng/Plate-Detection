@@ -18,13 +18,13 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "world"))
-from reader import crop_plate, decode, describe, load_reader, probabilities   # noqa: E402
+from reader import crop_plate, decode, describe, load_reader, probabilities, vote   # noqa: E402
 
 DETECTOR, READER = ROOT / "outputs/world/detector.pt", ROOT / "outputs/reader"
 SETTINGS = json.loads((ROOT / "outputs/world/locked_settings.json").read_text())
 LOOK, THRESHOLD, CLOSE_THRESHOLD, ALONE_THRESHOLD = SETTINGS["look"], SETTINGS["threshold"], SETTINGS["close_threshold"], SETTINGS["alone_threshold"]
 SMALLEST = 14                                                   # narrower boxes are too small to tell a plate from a speck
-MARGIN = .115                                                   # the finder draws tight boxes, the reader needs some room around the plate
+MARGINS = (.05, .10, .15)                                       # every plate is read three times, with a little more room around it each time
 VEHICLES = [2, 3, 5, 7]                                         # car, motorcycle, bus and truck in the COCO list
 DARK, MINT, WHITE = (40, 29, 10), (194, 251, 59), (250, 250, 248)
 FACES = Path("C:/Windows/Fonts")                                # OpenCV cannot write Korean, Japanese or Chinese
@@ -79,6 +79,12 @@ def find(models, image, street=False):
         if b[2] - b[0] >= SMALLEST and .8 < (b[2] - b[0]) / max(1, b[3] - b[1]) < 8 and all(inside(b, k) < .5 for k in kept):
             kept.append(b)
     return kept
+
+
+def read_boxes(reader, image, boxes):
+    """What the reader sees in every box, averaged over three cut-outs of slightly different size."""
+    seen = [probabilities(reader, [crop_plate(image, b, m) for b in boxes], DEVICE) for m in MARGINS]
+    return [np.mean(parts, axis=0) for parts in zip(*seen)]
 
 
 def _shared(a, b):
@@ -145,7 +151,7 @@ def read_photo(models, image):
     boxes = find(models, image)
     if not boxes:
         return []
-    answers = probabilities(models[1], [crop_plate(image, b, MARGIN) for b in boxes], DEVICE)
+    answers = read_boxes(models[1], image, boxes)
     return [(b, decode(*p)) for b, p in zip(boxes, zip(*answers))]
 
 
@@ -184,7 +190,7 @@ def fill_gaps(per_frame, tracks):
 def follow(models, path, patience=15):
     """Detect and read every frame, and link boxes of the same plate over time.
 
-    Every frame of a plate votes: its log-probabilities are added up, and wide, sure boxes count more.
+    Every frame of a plate votes, and wide, sure boxes count more (see vote in world/reader.py).
     Frames the reader can read well count more, so blurred ones do not drown the sharp ones.
     Boxes seen in fewer than 5 frames, or with an average confidence under 0.60, are dropped. Short gaps are filled.
     A text without any digit, such as ONE WAY, is not shown as a plate number.
@@ -192,27 +198,27 @@ def follow(models, path, patience=15):
     tracks, per_frame = [], []
     for n, frame in enumerate(frames_of(path)):
         boxes, now = find(models, frame, street=True), []
-        answers = list(zip(*probabilities(models[1], [crop_plate(frame, b, MARGIN) for b in boxes], DEVICE))) if boxes else []
+        answers = list(zip(*read_boxes(models[1], frame, boxes))) if boxes else []
         free = [t for t in tracks if n - t["last"] <= patience]
         for box, answer in zip(boxes, answers):
             track = max(free, key=lambda t: _same(t["box"], box), default=None)
             if track is None or _same(track["box"], box) <= 0:
-                track = dict(id=len(tracks), votes=[0, 0, 0], weight=0.0, sure=0.0, frames=0, first=n)
+                track = dict(id=len(tracks), votes=[], weights=[], sure=0.0, frames=0, first=n)
                 tracks.append(track)
             else:
                 free.remove(track)
             one = decode(*answer)
             weight = box[4] * min(box[2] - box[0], 200) ** 2 * (one["number_conf"] + .02) ** 2
-            track["votes"] = [v + weight * a for v, a in zip(track["votes"], answer)]
-            track["weight"] += weight; track["frames"] += 1; track["sure"] += box[4]
+            track["votes"].append(answer); track["weights"].append(weight)
+            track["frames"] += 1; track["sure"] += box[4]
             track.update(box=box, last=n)
             now.append((track["id"], box, one))
         per_frame.append(now)
     for t in tracks:
-        t["reading"] = decode(*[v / t["weight"] for v in t["votes"]])
+        t["reading"] = vote(t.pop("votes"), t.pop("weights"))
         t["keep"] = t["frames"] >= 5 and t["sure"] / t["frames"] >= .6
         if not any(c.isdigit() for c in t["reading"]["number"]):
-            t["reading"]["number_conf"] = 0.0
+            t["reading"].update(number="", number_conf=0.0, each=[])
     return fill_gaps([[q for q in now if tracks[q[0]]["keep"]] for now in per_frame], tracks), tracks
 
 

@@ -28,11 +28,12 @@ print("Green: the whole number is right. Red: at least one character is wrong.")
 
 # %% [markdown]
 # ### When can we trust a reading?
-# The reader reports how sure it is of its weakest character. A number is only shown on screen if that value is at least 0.50.
+# The reader reports how sure it is of every character. If the weakest one is at least 0.50, the whole number is shown. Otherwise the characters it is sure of are shown (at least 0.60) and the others become a question mark, such as `59? 7031`. If too much is missing, nothing is shown.
 
 # %%
 total = result.loc["All four"]
 print(f"Shown on screen: {total['shown on screen']} of {total['plates']} plates. Fully right: {total['shown and right']} of those {total['shown on screen']}.")
+print(f"Shown in part: {total['shown in part']} plates. Every shown character right: {total['in part, all of it right']} of those {total['shown in part']}.")
 
 # %% [markdown]
 # ## 4. Find and read together
