@@ -1,6 +1,8 @@
 # %% [markdown]
-# ## 5. Video from four countries
-# The program follows each plate through a clip. Every frame votes on the text, and large, sharp frames count more, so the text does not jump around.
+# ## 6. Video from four countries
+# The program follows each plate through a clip. Every frame votes on the text, and large, sharp frames count more, so the text does not jump around. A box needs to be seen in at least 5 frames with an average confidence of 0.60, which removes most signs. If a plate is missed for a moment, its box is kept in place.
+#
+# Green boxes were read. Yellow boxes were found, but the reader is not sure enough of the number to show it. Most of these plates are small or blurred, a few are clear.
 #
 # We chose these clips because their plates are readable, so the video is a demonstration and not a measure of accuracy. Faces of people are blurred. Who filmed each clip is written in the video and in `world/clips.json`.
 #
@@ -24,7 +26,7 @@ display(Video(VIDEO.as_posix(), embed=False, width=820, html_attributes="control
 display(ShowImage(data=cv2.imencode(".jpg", cv2.resize(last, (1120, 630), interpolation=cv2.INTER_AREA))[1].tobytes(), width=820))
 
 # %% [markdown]
-# ## 6. Read your own photo
+# ## 7. Read your own photo
 # Save a photo as `my_photo.jpg` in this folder and run the next cell. You can also run `python read_plate.py my_photo.jpg` or `python read_plate.py my_video.mp4` in a terminal.
 
 # %%

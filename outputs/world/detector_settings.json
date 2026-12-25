@@ -1,10 +1,10 @@
 {
   "start": "yolo11n.pt",
   "kaggle_photos": 301,
-  "scenes": 1600,
-  "drawn_plates": 3945,
-  "size": 640,
-  "epochs": 20,
+  "scenes": 3600,
+  "drawn_plates": 13437,
+  "size": 800,
+  "epochs": 22,
   "seed": 42,
-  "minutes": 5.7
+  "minutes": 41.2
 }

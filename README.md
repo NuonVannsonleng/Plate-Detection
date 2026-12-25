@@ -1,6 +1,6 @@
 # License plate detection and reading
 
-A course project for *Introduction to AI and Machine Learning*. A small YOLO model finds license plates in photos and video. Our own network, trained from zero, then reads the plate number, the region and the country.
+A course project for *Introduction to AI and Machine Learning*. A small YOLO model finds license plates in photos and video, by looking at the whole picture and then at every vehicle up close. Our own network, trained from zero, then reads the plate number, the region and the country.
 
 It reads plates from **Japan, South Korea, China and the United States**.
 
@@ -17,15 +17,18 @@ There are two versions:
 
 ## The demo video
 
-`My_World_Plate_Demo.mp4` puts real street clips from the four countries into one video. For every plate it can read, it shows an enlarged picture, the number, and the region.
+`My_World_Plate_Demo.mp4` puts real street clips from the four countries into one video, with many plates marked at the same time:
 
-We wrote down every plate in the clips that a person can read: 21 plates. The video shows **10 of them with the right number**, 0 with a wrong number, and 11 without a number.
+- **Green box:** found and read. The number, the region and an enlarged picture are shown.
+- **Yellow box:** found, but the reader is not sure enough of the number to show it. Most of these plates are small or blurred, a few are clear.
+
+We wrote down every plate in the clips whose number a person can read: 21 plates. The video shows **12 of them with the right number**, 0 with a wrong number, and 9 without a number.
 
 | Country | Readable by eye | Read right | Read wrong | Not shown |
 |---|---|---|---|---|
 | Japan | 5 | 1 | 0 | 4 |
-| South Korea | 4 | 2 | 0 | 2 |
-| China | 7 | 4 | 0 | 3 |
+| South Korea | 4 | 3 | 0 | 1 |
+| China | 7 | 5 | 0 | 2 |
 | United States | 5 | 3 | 0 | 2 |
 
 We chose these clips because their plates are large enough to read. So the video is a demonstration, not an accuracy score. Faces are blurred.
@@ -33,6 +36,16 @@ We chose these clips because their plates are large enough to read. So the video
 ## Results
 
 All numbers come from the saved notebook runs.
+
+**Does it find every plate on a busy street? Most of them.** We marked every plate at least 14 pixels wide in 20 frames of the demo clips. Our first finder looked once at the whole picture and missed most far cars. The new one also looks at every vehicle up close, and it was trained on pictures of streets full of small cars.
+
+| | Japan | South Korea | China | United States | All four |
+|---|---|---|---|---|---|
+| Plates in 20 frames | 29 | 9 | 34 | 16 | 88 |
+| Found by the first finder | 16 | 7 | 9 | 6 | 38 |
+| **Found now** | 27 | 9 | 28 | 14 | **78** |
+| Boxes that are not plates, first finder | 1 | 0 | 2 | 0 | 3 |
+| Boxes that are not plates, now | 4 | 0 | 5 | 5 | 14 |
 
 **Version 2: can it read real plates?** Often, but not reliably. It read the whole number right on **37 of 61 real plates (61%)** and named the right country on 58 of 61. The reader learned only from plates that we drew ourselves.
 
@@ -44,8 +57,10 @@ All numbers come from the saved notebook runs.
 | Region right, of the plates that show one | 9 of 15 | 4 of 5 | 17 of 21 | 7 of 16 | 37 of 57 |
 | Shown on screen | 13 | 6 | 18 | 10 | 47 |
 | Shown and right | 12 | 4 | 9 | 7 | 32 |
-| Found by YOLO in the full photo | 13 | 7 | 17 | 7 | 44 |
-| Found, and whole number right | 8 | 4 | 12 | 6 | 30 |
+| Found by YOLO in the full photo | 15 | 8 | 18 | 13 | 54 |
+| Found, and whole number right | 8 | 7 | 12 | 7 | 34 |
+
+The first finder found 44 of these 61 plates, and 30 were found and read right.
 
 "Shown on screen" means the reader was at least 50% sure of every character. A number on screen can still be wrong.
 
@@ -112,6 +127,7 @@ The program writes Korean, Japanese and Chinese letters with fonts that come wit
 | `world/reader.py`, `reader_data.py`, `train_reader.py` | our reading network, its drawn training plates, and its training |
 | `world/compose.py`, `train_detector.py` | puts drawn plates into street photos and trains the plate finder |
 | `world/test.py`, `test_plates.csv` | the test on real photos, with the true text and photo credits |
+| `world/video_frames.csv` | where every plate is in 20 video frames, to count the missed ones |
 | `world/demo.py`, `clips.json` | makes the demo video, with the source of every clip |
 | `world/get_media.py` | downloads the test photos and clips |
 | `outputs/` | weights, scores and charts |
@@ -121,11 +137,14 @@ The program writes Korean, Japanese and Chinese letters with fonts that come wit
 ## Limits
 
 - **The test is small and not independent.** It has 61 plates, and we looked at them after every training stage to improve our drawings. The scores are probably a little too good. The same is true for the clips, whose readings we looked at twice before the last training stage.
+- **Finding more plates also means more mistakes.** In the 20 frames, 14 boxes were not plates. Most are bus adverts, logos and street signs. The video hides boxes that are seen only briefly or with low confidence, but some still show.
+- **The count of found plates is not independent.** We used the same 20 frames to choose the confidence limits, and an AI assistant (Claude) marked the plates in them. We also looked at the photos and clips to choose how much room to leave around a plate before reading it.
 - **A clear 3 is often read as 5,** mostly on Chinese and Korean plates, and similar letters are mixed up, such as O and 0. A number on screen can be wrong: 15 of the 47 numbers shown in the test were.
 - **The true texts were written by an AI assistant** (Claude) from enlarged photos. A person should check some of them.
 - **The American test plates are not typical.** Many are personal plates from car shows, because few open photos show ordinary ones.
 - **The drawings are simplified.** Rare types such as diplomatic, military and temporary plates are missing or incomplete.
-- **Small, blurred or very slanted plates** are found but not read, or missed.
+- **Small, blurred or very slanted plates** are often found but not read. Plates narrower than 14 pixels are ignored.
+- **It is slower than before,** because it searches every vehicle. A busy frame takes about 0.1 to 0.2 seconds on our GPU.
 - Version 1 was tested on only 64 photos and trained once with one random seed.
 
 ## Credits

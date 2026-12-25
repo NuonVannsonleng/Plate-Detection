@@ -7,7 +7,7 @@
   "region right": 9,
   "shown on screen": 13,
   "shown and right": 12,
-  "found": 13,
+  "found": 15,
   "found_and_right": 8
  },
  "South Korea": {
@@ -18,8 +18,8 @@
   "region right": 4,
   "shown on screen": 6,
   "shown and right": 4,
-  "found": 7,
-  "found_and_right": 4
+  "found": 8,
+  "found_and_right": 7
  },
  "China": {
   "plates": 21,
@@ -29,7 +29,7 @@
   "region right": 17,
   "shown on screen": 18,
   "shown and right": 9,
-  "found": 17,
+  "found": 18,
   "found_and_right": 12
  },
  "United States": {
@@ -40,8 +40,8 @@
   "region right": 7,
   "shown on screen": 10,
   "shown and right": 7,
-  "found": 7,
-  "found_and_right": 6
+  "found": 13,
+  "found_and_right": 7
  },
  "All four": {
   "plates": 61,
@@ -51,7 +51,7 @@
   "region right": 37,
   "shown on screen": 47,
   "shown and right": 32,
-  "found": 44,
-  "found_and_right": 30
+  "found": 54,
+  "found_and_right": 34
  }
 }

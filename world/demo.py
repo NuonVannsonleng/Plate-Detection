@@ -22,7 +22,7 @@ OUT = ROOT / "My_World_Plate_Demo.mp4"
 CLIPS = json.loads((ROOT / "world/clips.json").read_text(encoding="utf-8"))
 FF = imageio_ffmpeg.get_ffmpeg_exe()
 FPS, WIDE, HIGH, LEFT, TOP = 30, 1376, 774, 32, 150
-GREY, PANEL = (200, 200, 195), LEFT + WIDE + 32
+GREY, AMBER, PANEL = (200, 200, 195), (70, 200, 255), LEFT + WIDE + 32
 
 
 def cut(clip):
@@ -99,7 +99,7 @@ def main():
         per_frame, tracks = R.follow(models, source)
         heads, cards = faces(source), everything.setdefault(clip["country"], {})
         for t in tracks:
-            if t["frames"] >= 5:
+            if t["keep"]:
                 log.append(dict(clip=clip["name"], second=round(t["first"] / FPS, 1), frames=t["frames"], width=round(t["box"][2] - t["box"][0]), read=describe(t["reading"])[0],
                                 place=describe(t["reading"])[1], weakest_character=round(t["reading"]["number_conf"], 2)))
                 print(log[-1], flush=True)
@@ -111,8 +111,8 @@ def main():
             frame = cv2.resize(frame, None, fx=s, fy=s, interpolation=cv2.INTER_AREA)
             for i, box, one in now:
                 x0, y0, x1, y1 = [int(round(v * s)) for v in box[:4]]
-                if not readable(tracks[i]):                      # found, but not readable: a thin outline only
-                    cv2.rectangle(frame, (x0, y0), (x1, y1), (150, 150, 150), 2)
+                if not readable(tracks[i]):                      # found, but not readable
+                    cv2.rectangle(frame, (x0 - 3, y0 - 3), (x1 + 3, y1 + 3), AMBER, 2)
                     continue
                 shown, place = describe(tracks[i]["reading"])
                 quality = (one["number"] == tracks[i]["reading"]["number"]) * one["number_conf"] * (box[2] - box[0])
@@ -128,8 +128,8 @@ def main():
             y, x = TOP + (HIGH - h) // 2, LEFT + (WIDE - w) // 2
             canvas[y:y + h, x:x + w] = frame
             words = [(clip["country"].upper(), LEFT, TOP + HIGH + 62, 44, R.WHITE), (clip["credit"], LEFT, TOP + HIGH + 104, 20, GREY),
-                     ("Grey outline: plate found, but too small or blurred to read." + (f"  Shown at {clip['speed']} speed." if clip.get("slow", 1) > 1 else ""), LEFT, TOP + HIGH + 134, 20, GREY),
-                     ("PLATES READ", PANEL, TOP + 28, 28, R.MINT)]
+                     ("Green: plate found and read.  Yellow: plate found, but the reader is not sure of the number." + (f"  Shown at {clip['speed']} speed." if clip.get("slow", 1) > 1 else ""), LEFT, TOP + HIGH + 134, 20, GREY),
+                     ("PLATES READ", PANEL, TOP + 28, 28, R.MINT), (f"PLATES IN VIEW: {len(now)}", LEFT + WIDE - 330, TOP + HIGH + 62, 32, AMBER)]
             for k, (shown, card) in enumerate(list(cards.items())[-4:]):
                 b = TOP + 52 + k * 215
                 p = card["picture"]

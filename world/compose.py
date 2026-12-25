@@ -138,6 +138,40 @@ def scatter(img, country, r, avoid):
     return img, None, text
 
 
+SIGNS = ["NOT IN SERVICE", "TAXI", "SAN BRUNO LTD", "Ferry Plaza", "ONE WAY", "STOP", "EXPRESS", "FOR HIRE", "Main + Mission", "BUS LANE", "SCHOOL BUS", "Airport", "CITY TOURS", "OUT OF SERVICE", "SALE",
+         "行政执法", "出租", "青年大街", "银行", "公交", "新宿駅南口", "空車", "回送", "駐車場", "工事中", "빈차", "예약", "주차금지", "버스", "시청", "www.city.com", "Local Company", "HOPE", "DIESEL", "HYBRID", "TURBO"]
+
+
+def sign(img, r, avoid):
+    """Add writing that is not a plate: bus displays, shop and road signs, fleet numbers. It gets no label, so the finder learns to ignore it."""
+    H, W = img.shape[:2]
+    text = r.choice(SIGNS) if r.random() < .85 else str(r.randrange(100, 9999))
+    face = "malgunbd.ttf" if any("\uac00" <= c <= "\ud7a3" for c in text) else "msyhbd.ttc" if any(ord(c) > 0x2fff for c in text) else r.choice(["arialbd.ttf", "bahnschrift.ttf", "georgiab.ttf", "consolab.ttf"])
+    m = np.asarray(plates._mask(text, face, None, 0), np.float32) / 255
+    m = cv2.copyMakeBorder(m, *[int(m.shape[0] * r.uniform(.15, .6))] * 2, *[int(m.shape[0] * r.uniform(.2, .9))] * 2, cv2.BORDER_CONSTANT)
+    dark, light = [r.randint(5, 45) for _ in range(3)], [r.randint(200, 250) for _ in range(3)]
+    style = r.random()
+    if style < .4:                                          # lit letters made of dots
+        ink, back = r.choice([(40, 190, 255), (30, 60, 250), (60, 230, 160), (240, 240, 240)]), dark
+        k = max(2, m.shape[0] // 22)
+        m = m * ((np.arange(m.shape[0]) % k > 0)[:, None] & (np.arange(m.shape[1]) % k > 0)[None])
+    elif style < .75:
+        ink, back = light, r.choice([(150, 70, 20), (60, 120, 20), (30, 30, 190), (40, 40, 40), (120, 40, 110)])
+    else:
+        ink, back = r.choice([dark, (160, 60, 20), (30, 30, 180)]), r.choice([light, (60, 200, 245)])
+    panel = (np.float32(back) * (1 - m[..., None]) + np.float32(ink) * m[..., None]).astype(np.uint8)
+    asp = panel.shape[1] / panel.shape[0]
+    for _ in range(20):
+        w = W * np.exp(r.uniform(np.log(.03), np.log(.35)))
+        h = w / asp
+        if w < 16 or h < 6 or h > H * .4:
+            continue
+        x, y = r.uniform(0, W - w), r.uniform(0, H - h)
+        if all(x + w < a[0] or x > a[2] or y + h < a[1] or y > a[3] for a in avoid):
+            return paste(img, panel, quad_for((x, y, x + w, y + h), asp, r, tilt=3), r, r.uniform(.5, 1.05), r.uniform(.3, 1.2))[0]
+    return img
+
+
 def camera(img, r):
     """Whole-image noise, colour shift and JPEG artefacts, so pasted plates share the camera."""
     f = img.astype(np.float32) * r.uniform(.8, 1.15)

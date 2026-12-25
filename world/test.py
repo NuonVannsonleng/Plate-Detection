@@ -56,6 +56,24 @@ def find_and_read(models):
     return pd.DataFrame(rows)
 
 
+def check_frames(find):
+    """Count how many of the plates that a person can see in 20 video frames are found, and how many boxes are not plates.
+
+    world/video_frames.csv lists every plate at least 14 pixels wide. Marks of the kind "unsure" are not counted.
+    """
+    t, rows = pd.read_csv(ROOT / "world/video_frames.csv"), []
+    for (clip, n), marks in t.groupby(["clip", "frame"], sort=False):
+        video = cv2.VideoCapture(str(ROOT / f"data/video/part_{clip}.mp4"))
+        video.set(cv2.CAP_PROP_POS_FRAMES, n)
+        found = find(video.read()[1])
+        plates = [q[:4] for q in marks.loc[marks["kind"] == "plate", ["x0", "y0", "x1", "y1"]].itertuples(index=False)]
+        unsure = [q[:4] for q in marks.loc[marks["kind"] != "plate", ["x0", "y0", "x1", "y1"]].itertuples(index=False)]
+        hit = {k for k, p in enumerate(plates) if any(R.iou(b, p) >= .3 for b in found)}
+        wrong = sum(not any(R.iou(b, p) >= .3 for p in plates) and not any(R.inside(b, u) > .3 for u in unsure) for b in found)
+        rows.append(dict(clip=clip, frame=n, plates=len(plates), found=len(hit), not_a_plate=wrong))
+    return pd.DataFrame(rows)
+
+
 def check_video():
     """Compare the plates we could read by eye in the clips with the numbers that the video shows."""
     wanted = pd.read_csv(ROOT / "world/video_truth.csv", dtype=str)
