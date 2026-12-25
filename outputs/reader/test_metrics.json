@@ -1,0 +1,57 @@
+{
+ "Japan": {
+  "plates": 16,
+  "whole number right": 12,
+  "country right": 16,
+  "plates with a region": 15,
+  "region right": 9,
+  "shown on screen": 13,
+  "shown and right": 12,
+  "found": 13,
+  "found_and_right": 8
+ },
+ "South Korea": {
+  "plates": 8,
+  "whole number right": 4,
+  "country right": 8,
+  "plates with a region": 5,
+  "region right": 4,
+  "shown on screen": 6,
+  "shown and right": 4,
+  "found": 7,
+  "found_and_right": 4
+ },
+ "China": {
+  "plates": 21,
+  "whole number right": 10,
+  "country right": 21,
+  "plates with a region": 21,
+  "region right": 17,
+  "shown on screen": 18,
+  "shown and right": 9,
+  "found": 17,
+  "found_and_right": 12
+ },
+ "United States": {
+  "plates": 16,
+  "whole number right": 11,
+  "country right": 13,
+  "plates with a region": 16,
+  "region right": 7,
+  "shown on screen": 10,
+  "shown and right": 7,
+  "found": 7,
+  "found_and_right": 6
+ },
+ "All four": {
+  "plates": 61,
+  "whole number right": 37,
+  "country right": 58,
+  "plates with a region": 57,
+  "region right": 37,
+  "shown on screen": 47,
+  "shown and right": 32,
+  "found": 44,
+  "found_and_right": 30
+ }
+}

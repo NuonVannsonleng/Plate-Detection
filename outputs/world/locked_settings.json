@@ -1,0 +1,8 @@
+{
+ "size": 640,
+ "threshold": 0.49,
+ "video_size": 1280,
+ "chosen_on": "Kaggle validation photos",
+ "val_map50": 0.858,
+ "val_map50_95": 0.497
+}

@@ -1,0 +1,111 @@
+[
+ {
+  "name": "japan_1",
+  "country": "Japan",
+  "place": "Shibuya, Tokyo, Japan",
+  "file": "tokyo_meiji.webm",
+  "title": "Traffic on Meiji-dori in Jingumae, Shibuya, Tokyo.webm",
+  "start": 0,
+  "seconds": 5,
+  "slow": 2,
+  "speed": "half",
+  "credit": "Traffic on Meiji-dori in Jingumae, Shibuya / Syced / CC0 / Wikimedia Commons / muted, faces blurred, annotated",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ {
+  "name": "japan_2",
+  "country": "Japan",
+  "place": "Tokyo, Japan",
+  "file": "tokyo_ambulance.webm",
+  "title": "Ambulance - Tokyo area - 2016-9-10.webm",
+  "start": 0,
+  "seconds": 5.0,
+  "slow": 2,
+  "speed": "half",
+  "credit": "Ambulance - Tokyo area - 2016-9-10 / Nesnad / CC BY 4.0 / Wikimedia Commons / muted, faces blurred, annotated",
+  "licence": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "name": "korea_1",
+  "country": "South Korea",
+  "place": "Wonju, South Korea",
+  "file": "wonju.webm",
+  "title": "2020-04-16 원주시 도로주행.webm",
+  "credit": "2020-04-16 Wonju road driving / Choi Kwang-mo / CC0 / Wikimedia Commons / muted, faces blurred, annotated",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "start": 19,
+  "seconds": 6
+ },
+ {
+  "name": "korea_2",
+  "country": "South Korea",
+  "place": "Wonju, South Korea",
+  "file": "wonju.webm",
+  "title": "2020-04-16 원주시 도로주행.webm",
+  "credit": "2020-04-16 Wonju road driving / Choi Kwang-mo / CC0 / Wikimedia Commons / muted, faces blurred, annotated",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "start": 55.5,
+  "seconds": 6.5
+ },
+ {
+  "name": "korea_3",
+  "country": "South Korea",
+  "place": "Wonju, South Korea",
+  "file": "wonju.webm",
+  "title": "2020-04-16 원주시 도로주행.webm",
+  "credit": "2020-04-16 Wonju road driving / Choi Kwang-mo / CC0 / Wikimedia Commons / muted, faces blurred, annotated",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "start": 78,
+  "seconds": 5.5
+ },
+ {
+  "name": "korea_4",
+  "country": "South Korea",
+  "place": "Wonju, South Korea",
+  "file": "wonju.webm",
+  "title": "2020-04-16 원주시 도로주행.webm",
+  "credit": "2020-04-16 Wonju road driving / Choi Kwang-mo / CC0 / Wikimedia Commons / muted, faces blurred, annotated",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "start": 116,
+  "seconds": 5.5
+ },
+ {
+  "name": "china_1",
+  "country": "China",
+  "place": "Shenyang, China",
+  "crop": "scale=2560:-2",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "slow": 2,
+  "speed": "half",
+  "file": "shenyang_day.webm",
+  "title": "244-Road Bus, Shenyang 20190427 121906002.webm",
+  "start": 0,
+  "seconds": 9.5,
+  "credit": "244-Road Bus, Shenyang 20190427 / Tomskyhaha / CC BY-SA 4.0 / Wikimedia Commons / muted, faces blurred, annotated"
+ },
+ {
+  "name": "china_2",
+  "country": "China",
+  "place": "Shenyang, China",
+  "crop": "scale=2560:-2",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "slow": 2,
+  "speed": "half",
+  "file": "shenyang_evening.webm",
+  "title": "244-Road Bus, Shenyang 20190508 180231.webm",
+  "start": 1.2,
+  "seconds": 3.2,
+  "credit": "244-Road Bus, Shenyang 20190508 / Tomskyhaha / CC BY-SA 4.0 / Wikimedia Commons / muted, faces blurred, annotated"
+ },
+ {
+  "name": "usa_1",
+  "country": "United States",
+  "place": "San Francisco, United States",
+  "file": "san_francisco.webm",
+  "title": "Street traffic.webm",
+  "start": 0,
+  "seconds": 28,
+  "credit": "Street traffic in San Francisco (2011) / YouTube Editor / CC BY 3.0 / Wikimedia Commons / muted, faces blurred, annotated",
+  "licence": "https://creativecommons.org/licenses/by/3.0/"
+ }
+]

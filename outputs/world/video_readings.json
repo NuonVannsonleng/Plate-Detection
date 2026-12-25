@@ -1,0 +1,857 @@
+[
+ {
+  "clip": "japan_1",
+  "second": 0.0,
+  "frames": 150,
+  "width": 50,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.08
+ },
+ {
+  "clip": "japan_1",
+  "second": 0.3,
+  "frames": 76,
+  "width": 38,
+  "read": "510 あ 59-40",
+  "place": "Japan",
+  "weakest_character": 0.9
+ },
+ {
+  "clip": "japan_1",
+  "second": 0.4,
+  "frames": 5,
+  "width": 33,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.17
+ },
+ {
+  "clip": "japan_1",
+  "second": 0.5,
+  "frames": 45,
+  "width": 32,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.27
+ },
+ {
+  "clip": "japan_1",
+  "second": 2.3,
+  "frames": 70,
+  "width": 56,
+  "read": "not readable",
+  "place": "Edogawa, Japan",
+  "weakest_character": 0.33
+ },
+ {
+  "clip": "japan_1",
+  "second": 3.0,
+  "frames": 25,
+  "width": 23,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.15
+ },
+ {
+  "clip": "japan_1",
+  "second": 4.3,
+  "frames": 22,
+  "width": 42,
+  "read": "not readable",
+  "place": "Shinagawa, Japan",
+  "weakest_character": 0.26
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.0,
+  "frames": 13,
+  "width": 32,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.19
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.0,
+  "frames": 13,
+  "width": 34,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.11
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.0,
+  "frames": 12,
+  "width": 27,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.27
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.0,
+  "frames": 13,
+  "width": 20,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.15
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.0,
+  "frames": 10,
+  "width": 22,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.13
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.1,
+  "frames": 7,
+  "width": 28,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.13
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.1,
+  "frames": 6,
+  "width": 27,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.18
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.5,
+  "frames": 7,
+  "width": 34,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.21
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.5,
+  "frames": 6,
+  "width": 34,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.17
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.7,
+  "frames": 28,
+  "width": 37,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.13
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.7,
+  "frames": 6,
+  "width": 21,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.12
+ },
+ {
+  "clip": "japan_2",
+  "second": 0.8,
+  "frames": 21,
+  "width": 34,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.11
+ },
+ {
+  "clip": "japan_2",
+  "second": 1.3,
+  "frames": 8,
+  "width": 25,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.09
+ },
+ {
+  "clip": "japan_2",
+  "second": 1.7,
+  "frames": 68,
+  "width": 49,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.15
+ },
+ {
+  "clip": "japan_2",
+  "second": 1.8,
+  "frames": 11,
+  "width": 20,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.03
+ },
+ {
+  "clip": "japan_2",
+  "second": 1.8,
+  "frames": 10,
+  "width": 22,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.14
+ },
+ {
+  "clip": "japan_2",
+  "second": 2.0,
+  "frames": 78,
+  "width": 43,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.24
+ },
+ {
+  "clip": "japan_2",
+  "second": 2.3,
+  "frames": 7,
+  "width": 21,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.1
+ },
+ {
+  "clip": "japan_2",
+  "second": 2.4,
+  "frames": 5,
+  "width": 27,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.14
+ },
+ {
+  "clip": "japan_2",
+  "second": 2.6,
+  "frames": 5,
+  "width": 23,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.14
+ },
+ {
+  "clip": "japan_2",
+  "second": 4.1,
+  "frames": 5,
+  "width": 50,
+  "read": "not readable",
+  "place": "Adachi, Japan",
+  "weakest_character": 0.14
+ },
+ {
+  "clip": "japan_2",
+  "second": 4.3,
+  "frames": 15,
+  "width": 54,
+  "read": "not readable",
+  "place": "Adachi, Japan",
+  "weakest_character": 0.14
+ },
+ {
+  "clip": "korea_1",
+  "second": 0.0,
+  "frames": 180,
+  "width": 80,
+  "read": "not readable",
+  "place": "South Korea",
+  "weakest_character": 0.1
+ },
+ {
+  "clip": "korea_1",
+  "second": 3.4,
+  "frames": 48,
+  "width": 64,
+  "read": "not readable",
+  "place": "South Korea",
+  "weakest_character": 0.1
+ },
+ {
+  "clip": "korea_2",
+  "second": 0.0,
+  "frames": 152,
+  "width": 46,
+  "read": "not readable",
+  "place": "South Korea",
+  "weakest_character": 0.28
+ },
+ {
+  "clip": "korea_2",
+  "second": 0.0,
+  "frames": 12,
+  "width": 41,
+  "read": "not readable",
+  "place": "South Korea",
+  "weakest_character": 0.11
+ },
+ {
+  "clip": "korea_2",
+  "second": 0.0,
+  "frames": 195,
+  "width": 92,
+  "read": "01소 5949",
+  "place": "South Korea",
+  "weakest_character": 0.76
+ },
+ {
+  "clip": "korea_2",
+  "second": 0.2,
+  "frames": 16,
+  "width": 70,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.06
+ },
+ {
+  "clip": "korea_3",
+  "second": 0.0,
+  "frames": 130,
+  "width": 50,
+  "read": "not readable",
+  "place": "South Korea",
+  "weakest_character": 0.16
+ },
+ {
+  "clip": "korea_3",
+  "second": 0.2,
+  "frames": 144,
+  "width": 46,
+  "read": "18러 5482",
+  "place": "South Korea",
+  "weakest_character": 0.72
+ },
+ {
+  "clip": "korea_3",
+  "second": 4.8,
+  "frames": 5,
+  "width": 55,
+  "read": "not readable",
+  "place": "South Korea",
+  "weakest_character": 0.06
+ },
+ {
+  "clip": "korea_3",
+  "second": 5.3,
+  "frames": 6,
+  "width": 53,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.06
+ },
+ {
+  "clip": "korea_4",
+  "second": 1.0,
+  "frames": 136,
+  "width": 123,
+  "read": "not readable",
+  "place": "South Korea",
+  "weakest_character": 0.27
+ },
+ {
+  "clip": "korea_4",
+  "second": 1.1,
+  "frames": 92,
+  "width": 50,
+  "read": "not readable",
+  "place": "South Korea",
+  "weakest_character": 0.36
+ },
+ {
+  "clip": "korea_4",
+  "second": 1.5,
+  "frames": 6,
+  "width": 64,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.22
+ },
+ {
+  "clip": "korea_4",
+  "second": 3.4,
+  "frames": 5,
+  "width": 68,
+  "read": "not readable",
+  "place": "South Korea",
+  "weakest_character": 0.03
+ },
+ {
+  "clip": "china_1",
+  "second": 0.0,
+  "frames": 118,
+  "width": 58,
+  "read": "辽A·9E51H",
+  "place": "Liaoning, China",
+  "weakest_character": 0.97
+ },
+ {
+  "clip": "china_1",
+  "second": 0.0,
+  "frames": 23,
+  "width": 43,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.13
+ },
+ {
+  "clip": "china_1",
+  "second": 0.0,
+  "frames": 12,
+  "width": 38,
+  "read": "not readable",
+  "place": "Japan",
+  "weakest_character": 0.05
+ },
+ {
+  "clip": "china_1",
+  "second": 0.2,
+  "frames": 6,
+  "width": 60,
+  "read": "not readable",
+  "place": "United States",
+  "weakest_character": 0.17
+ },
+ {
+  "clip": "china_1",
+  "second": 1.0,
+  "frames": 8,
+  "width": 62,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.18
+ },
+ {
+  "clip": "china_1",
+  "second": 1.4,
+  "frames": 6,
+  "width": 72,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.25
+ },
+ {
+  "clip": "china_1",
+  "second": 1.5,
+  "frames": 6,
+  "width": 60,
+  "read": "not readable",
+  "place": "United States",
+  "weakest_character": 0.07
+ },
+ {
+  "clip": "china_1",
+  "second": 1.5,
+  "frames": 6,
+  "width": 36,
+  "read": "not readable",
+  "place": "United States",
+  "weakest_character": 0.17
+ },
+ {
+  "clip": "china_1",
+  "second": 1.8,
+  "frames": 46,
+  "width": 72,
+  "read": "not readable",
+  "place": "United States",
+  "weakest_character": 0.07
+ },
+ {
+  "clip": "china_1",
+  "second": 4.7,
+  "frames": 22,
+  "width": 43,
+  "read": "辽A·9E51H",
+  "place": "Liaoning, China",
+  "weakest_character": 0.82
+ },
+ {
+  "clip": "china_1",
+  "second": 4.8,
+  "frames": 23,
+  "width": 62,
+  "read": "辽A·1C1A4",
+  "place": "Liaoning, China",
+  "weakest_character": 0.93
+ },
+ {
+  "clip": "china_1",
+  "second": 4.8,
+  "frames": 107,
+  "width": 42,
+  "read": "辽A·1JU85",
+  "place": "Liaoning, China",
+  "weakest_character": 0.96
+ },
+ {
+  "clip": "china_1",
+  "second": 5.7,
+  "frames": 30,
+  "width": 49,
+  "read": "辽A·1C1A4",
+  "place": "Liaoning, China",
+  "weakest_character": 0.92
+ },
+ {
+  "clip": "china_1",
+  "second": 5.7,
+  "frames": 5,
+  "width": 40,
+  "read": "辽A·9E51H",
+  "place": "Liaoning, China",
+  "weakest_character": 0.65
+ },
+ {
+  "clip": "china_1",
+  "second": 6.7,
+  "frames": 15,
+  "width": 46,
+  "read": "辽A·1C1A4",
+  "place": "Liaoning, China",
+  "weakest_character": 0.77
+ },
+ {
+  "clip": "china_1",
+  "second": 7.2,
+  "frames": 5,
+  "width": 43,
+  "read": "辽A·1C1A4",
+  "place": "Liaoning, China",
+  "weakest_character": 0.82
+ },
+ {
+  "clip": "china_1",
+  "second": 7.4,
+  "frames": 7,
+  "width": 41,
+  "read": "辽A·1C1A4",
+  "place": "Liaoning, China",
+  "weakest_character": 0.59
+ },
+ {
+  "clip": "china_1",
+  "second": 8.1,
+  "frames": 7,
+  "width": 87,
+  "read": "辽A·2CD91",
+  "place": "Liaoning, China",
+  "weakest_character": 0.98
+ },
+ {
+  "clip": "china_1",
+  "second": 8.4,
+  "frames": 5,
+  "width": 44,
+  "read": "辽A·1JU85",
+  "place": "Liaoning, China",
+  "weakest_character": 0.72
+ },
+ {
+  "clip": "china_1",
+  "second": 8.4,
+  "frames": 32,
+  "width": 47,
+  "read": "辽A·2CD91",
+  "place": "Liaoning, China",
+  "weakest_character": 0.95
+ },
+ {
+  "clip": "china_1",
+  "second": 8.8,
+  "frames": 16,
+  "width": 52,
+  "read": "not readable",
+  "place": "South Korea",
+  "weakest_character": 0.0
+ },
+ {
+  "clip": "china_2",
+  "second": 0.4,
+  "frames": 44,
+  "width": 102,
+  "read": "not readable",
+  "place": "Liaoning, China",
+  "weakest_character": 0.29
+ },
+ {
+  "clip": "china_2",
+  "second": 1.5,
+  "frames": 32,
+  "width": 45,
+  "read": "not readable",
+  "place": "Liaoning, China",
+  "weakest_character": 0.46
+ },
+ {
+  "clip": "china_2",
+  "second": 2.2,
+  "frames": 24,
+  "width": 40,
+  "read": "not readable",
+  "place": "China",
+  "weakest_character": 0.35
+ },
+ {
+  "clip": "usa_1",
+  "second": 0.0,
+  "frames": 145,
+  "width": 105,
+  "read": "7A54074",
+  "place": "California, United States",
+  "weakest_character": 0.7
+ },
+ {
+  "clip": "usa_1",
+  "second": 0.0,
+  "frames": 29,
+  "width": 54,
+  "read": "ONEWAY",
+  "place": "country unknown",
+  "weakest_character": 0.51
+ },
+ {
+  "clip": "usa_1",
+  "second": 0.0,
+  "frames": 14,
+  "width": 37,
+  "read": "not readable",
+  "place": "United States",
+  "weakest_character": 0.45
+ },
+ {
+  "clip": "usa_1",
+  "second": 0.5,
+  "frames": 12,
+  "width": 58,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.15
+ },
+ {
+  "clip": "usa_1",
+  "second": 1.9,
+  "frames": 5,
+  "width": 39,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.07
+ },
+ {
+  "clip": "usa_1",
+  "second": 2.7,
+  "frames": 7,
+  "width": 62,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.12
+ },
+ {
+  "clip": "usa_1",
+  "second": 2.7,
+  "frames": 6,
+  "width": 43,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.03
+ },
+ {
+  "clip": "usa_1",
+  "second": 3.1,
+  "frames": 6,
+  "width": 100,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.25
+ },
+ {
+  "clip": "usa_1",
+  "second": 5.7,
+  "frames": 151,
+  "width": 86,
+  "read": "not readable",
+  "place": "United States",
+  "weakest_character": 0.11
+ },
+ {
+  "clip": "usa_1",
+  "second": 5.8,
+  "frames": 140,
+  "width": 37,
+  "read": "1268184",
+  "place": "United States",
+  "weakest_character": 0.8
+ },
+ {
+  "clip": "usa_1",
+  "second": 7.8,
+  "frames": 5,
+  "width": 73,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.07
+ },
+ {
+  "clip": "usa_1",
+  "second": 8.0,
+  "frames": 5,
+  "width": 30,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.02
+ },
+ {
+  "clip": "usa_1",
+  "second": 8.3,
+  "frames": 8,
+  "width": 57,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.08
+ },
+ {
+  "clip": "usa_1",
+  "second": 9.2,
+  "frames": 8,
+  "width": 75,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.1
+ },
+ {
+  "clip": "usa_1",
+  "second": 9.2,
+  "frames": 8,
+  "width": 36,
+  "read": "not readable",
+  "place": "United States",
+  "weakest_character": 0.11
+ },
+ {
+  "clip": "usa_1",
+  "second": 9.7,
+  "frames": 18,
+  "width": 20,
+  "read": "not readable",
+  "place": "United States",
+  "weakest_character": 0.15
+ },
+ {
+  "clip": "usa_1",
+  "second": 10.0,
+  "frames": 52,
+  "width": 93,
+  "read": "5JPE876",
+  "place": "California, United States",
+  "weakest_character": 0.63
+ },
+ {
+  "clip": "usa_1",
+  "second": 13.2,
+  "frames": 6,
+  "width": 66,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.11
+ },
+ {
+  "clip": "usa_1",
+  "second": 14.0,
+  "frames": 10,
+  "width": 110,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.1
+ },
+ {
+  "clip": "usa_1",
+  "second": 15.5,
+  "frames": 50,
+  "width": 55,
+  "read": "ONEWAY",
+  "place": "country unknown",
+  "weakest_character": 0.65
+ },
+ {
+  "clip": "usa_1",
+  "second": 18.0,
+  "frames": 67,
+  "width": 102,
+  "read": "not readable",
+  "place": "California, United States",
+  "weakest_character": 0.37
+ },
+ {
+  "clip": "usa_1",
+  "second": 19.4,
+  "frames": 8,
+  "width": 258,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.01
+ },
+ {
+  "clip": "usa_1",
+  "second": 19.9,
+  "frames": 92,
+  "width": 33,
+  "read": "not readable",
+  "place": "California, United States",
+  "weakest_character": 0.25
+ },
+ {
+  "clip": "usa_1",
+  "second": 20.1,
+  "frames": 158,
+  "width": 102,
+  "read": "6MLC403",
+  "place": "California, United States",
+  "weakest_character": 0.91
+ },
+ {
+  "clip": "usa_1",
+  "second": 23.2,
+  "frames": 8,
+  "width": 26,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.13
+ },
+ {
+  "clip": "usa_1",
+  "second": 24.1,
+  "frames": 58,
+  "width": 38,
+  "read": "not readable",
+  "place": "China",
+  "weakest_character": 0.07
+ },
+ {
+  "clip": "usa_1",
+  "second": 24.8,
+  "frames": 65,
+  "width": 27,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.07
+ },
+ {
+  "clip": "usa_1",
+  "second": 26.5,
+  "frames": 12,
+  "width": 88,
+  "read": "not readable",
+  "place": "country unknown",
+  "weakest_character": 0.04
+ }
+]

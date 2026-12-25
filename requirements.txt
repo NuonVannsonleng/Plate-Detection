@@ -1,0 +1,18 @@
+# Tested with Python 3.12 on Windows 11, NVIDIA RTX 4060 Laptop GPU.
+# GPU users: install the CUDA build of torch FIRST (see README), then run
+#   pip install -r requirements.txt
+torch>=2.6
+torchvision>=0.21
+ultralytics==8.4.254
+numpy>=1.26
+pandas>=2.2
+matplotlib>=3.9
+opencv-python>=4.10
+pillow>=11
+imagehash>=4.3
+imageio-ffmpeg>=0.5
+onnxruntime>=1.18
+pymupdf>=1.25
+notebook>=7.0
+nbformat>=5.10
+nbconvert>=7.16

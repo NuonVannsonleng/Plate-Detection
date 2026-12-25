@@ -1,0 +1,29 @@
+{
+  "name": "Car License Plate Detection",
+  "source": "Kaggle: andrewmvd/car-plate-detection",
+  "url": "https://www.kaggle.com/datasets/andrewmvd/car-plate-detection",
+  "licence": "CC0: Public Domain",
+  "raw_image_files": 433,
+  "raw_annotation_files": 433,
+  "images_used": 429,
+  "plates_used": 467,
+  "images_excluded": 4,
+  "multi_image_groups": 87,
+  "splits": {
+    "train": {
+      "images": 301,
+      "plates": 323,
+      "groups": 201
+    },
+    "val": {
+      "images": 64,
+      "plates": 71,
+      "groups": 43
+    },
+    "test": {
+      "images": 64,
+      "plates": 73,
+      "groups": 45
+    }
+  }
+}

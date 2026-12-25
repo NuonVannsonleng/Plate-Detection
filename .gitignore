@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# Kaggle photos are downloaded by the reader, see README
+data/
+# full training folders; the kept results are copied one level up
+outputs/*/runs/
+outputs/*/eval_runs/
+# written with absolute paths each time the notebook runs
+outputs/*/*.yaml
+runs/
+*_unfinished.mp4
+# box-only video, made again when notebook 1 runs
+My_Plate_Demo.mp4
+my_photo.*
+my_photo_read.*
+my_video.*
+my_video_read.*
+# course handout, not ours to publish
+Plate_Detection_Master_Prompt.pdf
+Plate_Demo.ipynb
+Pretrained_Demo.mp4

@@ -1,0 +1,22 @@
+clip,number,visible
+japan_1,510あ5940,whole number
+japan_1,4030,last four digits only
+japan_1,6767,last four digits only
+japan_2,7217,last four digits only
+japan_2,1000,last four digits only
+korea_1,51루9361,whole number
+korea_2,01소5949,whole number
+korea_3,18러5482,whole number
+korea_4,67러5287,whole number
+china_1,辽A9E51H,whole number
+china_1,辽A1JU85,whole number
+china_1,辽A2CD91,whole number
+china_1,辽A1C1A4,whole number
+china_2,辽A389VQ,whole number
+china_2,辽A463P2,whole number
+china_2,辽A15QB1,whole number
+usa_1,1173223,whole number
+usa_1,7A54074,whole number
+usa_1,6MLC403,whole number
+usa_1,6LVW077,whole number
+usa_1,5JPE876,whole number

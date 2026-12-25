@@ -1,0 +1,13 @@
+{
+  "start": "random weights, nothing pre-trained",
+  "parameters": 2873392,
+  "training_plates": 116000,
+  "epochs": 11,
+  "epochs_before": 59,
+  "saved": "last epoch",
+  "batch": 256,
+  "learning_rate": 0.0009,
+  "seed": 42,
+  "minutes": 15.0,
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

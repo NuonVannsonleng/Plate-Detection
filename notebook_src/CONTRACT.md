@@ -1,0 +1,13 @@
+# Shared contract for notebook sections
+- Work in the project root. Python: `.venv/Scripts/python.exe` (3.12, torch cu126, ultralytics 8.4). Full brief: extract text of `Plate_Detection_Master_Prompt.pdf` with pymupdf (pages 2-5).
+- Each role writes ONE file in `notebook_src/base/`, jupytext percent format (`# %% [markdown]` with `# ` prefixed lines, `# %%` for code). Sections run in order in one kernel after `00_setup.py`; use its names, never redefine or edit them.
+- Style: beginner course. Short markdown before each code cell, a visible check after it, plain English, relative paths, no invented numbers in markdown (prose must stay true whatever the run gives; print measured values from code).
+- Section must be idempotent: rerunning works. Never modify `data/raw`.
+- Handover names (all in OUT unless noted):
+  - 01_data.py -> MANIFEST (cols image,group,split,n_plates,width,height), rejected_records.csv, label_preview.png, DATASET, DATA_YAML (absolute `path`), source_record.json; defines `voc_to_yolo(box,w,h)`
+  - 02_train.py -> BEST_PT, training_settings.json, training_curves.png, results.csv; RETRAIN=False and BEST_PT existing => skip training and show saved curves
+  - 03_evaluate.py -> validation_comparison.csv (one row per size), size_comparison.png, threshold_sweep.csv, SETTINGS_JSON, test_metrics.json, error_examples.png; defines variables `CHOSEN_SIZE`, `DISPLAY_THRESHOLD`
+  - 04_video.py -> VIDEO_OUT; reads SETTINGS_JSON
+- GPU is shared (8 GB): only the trainer trains; others keep GPU smoke tests small. The lead does the final timed run alone.
+- Touch only your own section file and your own outputs. No git. No extra downloads. Smoke tests/scratch go in the scratchpad.
+- Keep commands short: each check finishes in about a minute; run longer ones in the background.

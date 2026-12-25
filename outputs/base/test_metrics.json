@@ -1,0 +1,30 @@
+{
+  "imgsz": 416,
+  "threshold": 0.4,
+  "map50": 0.8474819234659108,
+  "map50_95": 0.4468710631194425,
+  "correct": 56,
+  "false_alarms": 7,
+  "missed": 17,
+  "precision": 0.8888888888888888,
+  "recall": 0.7671232876712328,
+  "f1": 0.8235294117647058,
+  "match_iou": 0.5,
+  "n_images": 64,
+  "n_plates": 73,
+  "evaluated_at": "2026-12-24 16:18:56",
+  "evaluated_with": {
+    "checkpoint_sha256": "0012114cd41cfadd59c6fec9920abdddb61a5b38ff93bcebd4e4f1f06286b298",
+    "data_sha256": "a1d19d553e671eb49f84f83d7b76445467f280904dcd9fd2f5134c6292ed64d9",
+    "sizes": [
+      416,
+      640
+    ],
+    "nms_iou": 0.7,
+    "eval_conf": 0.001,
+    "max_det": 300,
+    "imgsz": 416,
+    "threshold": 0.4
+  },
+  "earlier_evaluations": []
+}
