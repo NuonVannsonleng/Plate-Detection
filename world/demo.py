@@ -130,7 +130,7 @@ def main():
             y, x = TOP + (HIGH - h) // 2, LEFT + (WIDE - w) // 2
             canvas[y:y + h, x:x + w] = frame
             words = [(clip["country"].upper(), LEFT, TOP + HIGH + 62, 44, R.WHITE), (clip["credit"], LEFT, TOP + HIGH + 104, 20, GREY),
-                     ("Green: read, a ? is a character the reader is not sure of.  Yellow: found, but not readable." + (f"  Shown at {clip['speed']} speed." if clip.get("slow", 1) > 1 else ""), LEFT, TOP + HIGH + 134, 20, GREY),
+                     ("Green: read" + (", only the large digits if the small characters are unclear." if clip["country"] == "Japan" else ", a ? is a character the reader is not sure of.") + "  Yellow: found, but not readable." + (f"  Shown at {clip['speed']} speed." if clip.get("slow", 1) > 1 else ""), LEFT, TOP + HIGH + 134, 20, GREY),
                      ("PLATES READ", PANEL, TOP + 28, 28, R.MINT), (f"PLATES IN VIEW: {len(now)}", LEFT + WIDE - 330, TOP + HIGH + 62, 32, AMBER)]
             for k, (shown, card) in enumerate(list(cards.items())[-4:]):
                 b = TOP + 52 + k * 215

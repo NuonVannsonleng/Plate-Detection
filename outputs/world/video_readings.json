@@ -4,7 +4,7 @@
   "second": 0.0,
   "frames": 150,
   "width": 50,
-  "read": "??? ? 40-30",
+  "read": "40-30",
   "place": "Adachi, Japan",
   "weakest_character": 0.17
  },
@@ -49,7 +49,7 @@
   "second": 0.5,
   "frames": 44,
   "width": 27,
-  "read": "??? ろ 67-67",
+  "read": "67-67",
   "place": "Japan",
   "weakest_character": 0.34
  },
@@ -103,7 +103,7 @@
   "second": 4.0,
   "frames": 23,
   "width": 42,
-  "read": "??? ? 53-12",
+  "read": "53-12",
   "place": "Shinagawa, Japan",
   "weakest_character": 0.31
  },
@@ -121,7 +121,7 @@
   "second": 0.0,
   "frames": 150,
   "width": 56,
-  "read": "??? ? 10-00",
+  "read": "10-00",
   "place": "Japan",
   "weakest_character": 0.13
  },
@@ -157,7 +157,7 @@
   "second": 0.0,
   "frames": 46,
   "width": 23,
-  "read": "??? ? 72-17",
+  "read": "72-17",
   "place": "Japan",
   "weakest_character": 0.06
  },
@@ -328,7 +328,7 @@
   "second": 2.0,
   "frames": 79,
   "width": 76,
-  "read": "??? ? 72-17",
+  "read": "72-17",
   "place": "Nerima, Japan",
   "weakest_character": 0.32
  },

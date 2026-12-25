@@ -2,7 +2,7 @@
 # ## 6. Video from four countries
 # The program follows each plate through a clip. Every frame votes on the text, and large, sharp frames count more, so the text does not jump around. Frames that show only a part of the plate are left out. A box needs to be seen in at least 5 frames with an average confidence of 0.60, which removes most signs. If a plate is missed for a moment, its box is kept in place.
 #
-# Green boxes were read. A question mark stands for a character the reader is not sure of. Yellow boxes were found, but too little of the number is sure to show it.
+# Green boxes were read. A question mark stands for a character the reader is not sure of. On Japanese plates only the large digits are shown if the small characters are unclear. Yellow boxes were found, but too little of the number is sure to show it.
 #
 # We chose these clips because their plates are readable, so the video is a demonstration and not a measure of accuracy. Faces of people are blurred. Who filmed each clip is written in the video and in `world/clips.json`.
 #

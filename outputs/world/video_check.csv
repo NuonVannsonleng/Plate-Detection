@@ -1,9 +1,9 @@
 clip,number,visible,shown,result
 japan_1,510あ5940,whole number,510 あ 59-40,right
-japan_1,4030,last four digits only,??? ? 40-30,right
-japan_1,6767,last four digits only,??? ろ 67-67,right
-japan_2,7217,last four digits only,??? ? 72-17,right
-japan_2,1000,last four digits only,??? ? 10-00,right
+japan_1,4030,last four digits only,40-30,right
+japan_1,6767,last four digits only,67-67,right
+japan_2,7217,last four digits only,72-17,right
+japan_2,1000,last four digits only,10-00,right
 korea_1,51루9361,whole number,51? 9361,right in part
 korea_2,01소5949,whole number,01소 5949,right
 korea_3,18러5482,whole number,18? 5482,right in part

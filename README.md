@@ -19,7 +19,7 @@ There are two versions:
 
 `My_World_Plate_Demo.mp4` puts real street clips from the four countries into one video, with many plates marked at the same time:
 
-- **Green box:** found and read. The number, the region and an enlarged picture are shown. A `?` stands for a character the reader is not sure of, as in `59? 7031`.
+- **Green box:** found and read. The number, the region and an enlarged picture are shown. A `?` stands for a character the reader is not sure of, as in `59? 7031`. On Japanese plates only the large digits are shown if the small characters are unclear, as in `72-17`.
 - **Yellow box:** found, but too little of the number is sure to show it.
 
 We wrote down every plate in the clips whose number, or at least its large digits, a person can read: 21 plates. The video shows **15 of them right**, 6 right with some question marks, 0 wrong, and 0 without a number.
@@ -59,8 +59,8 @@ Our earlier version read 37 of 61. Its main mistake was reading a 3 as a 5. On K
 | Region right, of the plates that show one | 12 of 15 | 3 of 5 | 19 of 21 | 8 of 16 | 42 of 57 |
 | Whole number shown on screen | 10 | 8 | 18 | 11 | 47 |
 | Shown and right | 10 | 7 | 16 | 8 | 41 |
-| Shown in part, with `?` | 4 | 0 | 3 | 2 | 9 |
-| In part, and every shown character right | 3 | 0 | 3 | 0 | 6 |
+| Shown in part | 4 | 0 | 3 | 2 | 9 |
+| In part, and every shown character right | 4 | 0 | 3 | 0 | 7 |
 | Found by YOLO in the full photo | 15 | 8 | 18 | 13 | 54 |
 | Found, and whole number right | 11 | 8 | 15 | 4 | 38 |
 
@@ -144,7 +144,7 @@ The program writes Korean, Japanese and Chinese letters with fonts that come wit
 - **Finding more plates also means more mistakes.** In the 20 frames, 14 boxes were not plates. Most are bus adverts, logos and street signs. The video hides boxes that are seen only briefly or with low confidence, but some still show.
 - **The count of found plates is not independent.** We used the same 20 frames to choose the confidence limits, and an AI assistant (Claude) marked the plates in them. We also looked at the photos and clips to choose how much room to leave around a plate before reading it.
 - **A number on screen can be wrong:** 6 of the 47 whole numbers shown in the test were. Similar letters are mixed up, such as O and 0, or W and H.
-- **The Korean letter and the small top line of Japanese plates** are often too blurred in video, so they become question marks.
+- **The Korean letter and the small top line of Japanese plates** are often too blurred in video. The Korean letter then becomes a question mark, and the small Japanese characters are left out.
 - **The region is less reliable than the number.** It was right on 42 of 57 test plates. In the video, a San Francisco bus is labelled New Hampshire, and the office names on blurred Japanese plates are guesses.
 - **The true texts were written by an AI assistant** (Claude) from enlarged photos. A person should check some of them.
 - **The American test plates are not typical.** Many are personal plates from car shows, because few open photos show ordinary ones.

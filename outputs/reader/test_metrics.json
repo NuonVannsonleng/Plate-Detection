@@ -8,7 +8,7 @@
   "shown on screen": 10,
   "shown and right": 10,
   "shown in part": 4,
-  "in part, all of it right": 3,
+  "in part, all of it right": 4,
   "found": 15,
   "found_and_right": 11
  },
@@ -60,7 +60,7 @@
   "shown on screen": 47,
   "shown and right": 41,
   "shown in part": 9,
-  "in part, all of it right": 6,
+  "in part, all of it right": 7,
   "found": 54,
   "found_and_right": 38
  }

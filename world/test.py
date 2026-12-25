@@ -35,8 +35,10 @@ def compare(reader, device):
 
 
 def fits(shown, number):
-    """True if every character that is shown is right. A question mark fits anything."""
+    """True if every character that is shown is right. A question mark fits anything. Digits alone are the end of a Japanese number."""
     shown = re.sub(r"[\s·・-]", "", shown)
+    if shown.isdigit() and len(shown) < len(number) and any("\u3040" <= c <= "\u309f" for c in number):
+        return number.endswith(shown)
     return len(shown) == len(number) and all(a in ("?", b) for a, b in zip(shown, number))
 
 
@@ -100,7 +102,8 @@ def check_video():
     rows = []
     for t in wanted.itertuples():
         texts = [(p[-len(t.number):], r) for p, r in log.loc[log["clip"] == t.clip, ["plain", "read"]].itertuples(index=False)]
-        d, shown = min(((differences(p, t.number), r) for p, r in texts), default=(99, ""))
+        # only the large digits of a Japanese plate are shown: right, but in part
+        d, shown = min(((.01 if p.isdigit() and p != t.number and fits(p, t.number) else differences(p, t.number), r) for p, r in texts), default=(99, ""))
         near = d <= len(t.number) // 2                           # more different than that: it is another plate
         rows.append(dict(clip=t.clip, number=t.number, visible=t.visible, shown=shown if near else "", result="right" if d == 0 else "right in part" if d < .5 else "wrong" if near else "not shown"))
     return pd.DataFrame(rows)

@@ -184,7 +184,7 @@ def pretty(reading, shown=None):
 def partial(reading, least=.6):
     """The number with ? for every character the reader is not sure of, or "" if too little is left.
 
-    On Japanese plates only the large digits are easy to see, so all of those must be sure. On other plates at most two characters may be missing.
+    On Japanese plates only the large digits are easy to see, so all of those must be sure, and only they are shown. On other plates at most two characters may be missing.
     In a video, at least half of the frames must nearly agree.
     """
     number, each = reading["number"], reading["each"]
@@ -196,6 +196,8 @@ def partial(reading, least=.6):
         enough = reading["country"] != "" and len(number) >= 6 and known.count("?") <= 2 and not (reading["country"] == "China" and known[:2] == "??")
     if not enough or reading["country_conf"] < .5 or reading.get("agree", 1) < .5:
         return ""
+    if reading["country"] == "Japan":
+        return f"{number[start:start + 2]}-{number[start + 2:]}" if len(number) - start == 4 else number[start:]
     return pretty(reading, known)
 
 
